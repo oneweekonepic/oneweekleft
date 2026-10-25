@@ -1,0 +1,337 @@
+---
+import { Image } from 'astro:assets';
+import { singles } from '../../data/singles';
+
+import lowFire from '../../assets/images/singles/LOW FIRE.png';
+import deadWeight from '../../assets/images/singles/DEAD WEIGHT MOVING.png';
+import hitWhere from '../../assets/images/singles/HIT WHERE IT HURTS.png';
+import keepUnder from '../../assets/images/singles/KEEP ME UNDER.png';
+import waitHit from '../../assets/images/singles/WAIT FOR THE HIT.png';
+import somewhere from '../../assets/images/singles/SOMEWHERE YOU STILL REMAIN.png';
+
+const artworks = [
+  lowFire, deadWeight, hitWhere,
+  keepUnder, waitHit, somewhere,
+];
+
+const platforms = [
+  { key: 'spotify', label: 'SPOTIFY' },
+  { key: 'appleMusic', label: 'APPLE MUSIC' },
+  { key: 'amazonMusic', label: 'AMAZON MUSIC' },
+  { key: 'youtubeMusic', label: 'YOUTUBE MUSIC' },
+  { key: 'deezer', label: 'DEEZER' },
+  { key: 'tidal', label: 'TIDAL' },
+] as const;
+
+const trackingNames = {
+  spotify: 'spotify',
+  appleMusic: 'apple_music',
+  amazonMusic: 'amazon_music',
+  youtubeMusic: 'youtube_music',
+  deezer: 'deezer',
+  tidal: 'tidal',
+} as const;
+---
+
+<div class="singles" id="singles">
+  <div class="heading">
+    <p>SINGLES</p>
+    <span>ONE WEEK LEFT</span>
+  </div>
+
+  <div class="gallery">
+    {singles.map((single, index) => (
+      <div class="single" data-single={index}>
+        <button
+          class="cover"
+          type="button"
+          aria-expanded="false"
+          aria-controls={`single-links-${index}`}
+          aria-label={`Listen to ${single.title}`}
+        >
+          <Image
+            src={artworks[index]}
+            alt={`Cover of ${single.title} by ONE WEEK LEFT`}
+            widths={[320, 480, 640]}
+            sizes="(max-width: 700px) 45vw, 350px"
+            format="webp"
+            quality={85}
+            loading="lazy"
+          />
+        </button>
+
+        <h3>{single.title}</h3>
+
+        <div
+          class="single-panel"
+          id={`single-links-${index}`}
+          hidden
+        >
+          <div class="panel-heading">
+            <span>LISTEN TO {single.title}</span>
+            <button
+              type="button"
+              class="close-panel"
+              aria-label={`Close ${single.title} listening links`}
+            >
+              ×
+            </button>
+          </div>
+
+          <div class="platform-links">
+            {platforms.map((platform) => (
+              <a
+                href={single.links[platform.key]}
+                data-streaming-platform={trackingNames[platform.key]}
+                data-streaming-link-type="single"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {platform.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .singles {
+    width: min(1120px, 100%);
+    margin: 145px auto 0;
+    color: #fff;
+  }
+
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 35px;
+  }
+
+  .heading p {
+    margin: 0;
+    color: #d71920;
+    font-size: 10px;
+    letter-spacing: .3em;
+  }
+
+  .heading span {
+    color: rgba(255,255,255,.35);
+    font-size: 9px;
+    letter-spacing: .2em;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 55px;
+  }
+
+  .single {
+    min-width: 0;
+  }
+
+  .cover {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: opacity .2s ease;
+  }
+
+  .cover:hover :global(img) {
+    opacity: .82;
+  }
+
+  .cover[aria-expanded="true"] {
+    outline: 1px solid #d71920;
+    outline-offset: 5px;
+  }
+
+  .cover:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+  }
+
+  h3 {
+    margin: 18px 0 0;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .13em;
+    line-height: 1.6;
+  }
+
+  .single-panel {
+    margin-top: 0;
+    padding: 24px 28px;
+    background: #101010;
+    border-top: 1px solid #d71920;
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .single-panel[hidden] {
+    display: none;
+  }
+
+  .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: rgba(255,255,255,.65);
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+
+  .close-panel {
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .platform-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 14px;
+  }
+
+  .platform-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    min-height: 42px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.8);
+    font-size: 9px;
+    letter-spacing: .06em;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+
+  .platform-links a:hover {
+    color: #fff;
+  }
+
+  .platform-links a span {
+    opacity: .55;
+  }
+
+  @media (max-width: 800px) {
+    .singles {
+      margin-top: 90px;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 16px;
+      row-gap: 38px;
+    }
+
+    h3 {
+      font-size: 10px;
+    }
+
+    .single-panel {
+      padding: 18px 20px;
+    }
+
+    .platform-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 18px;
+    }
+
+    .platform-links a {
+      font-size: 9px;
+      min-height: 44px;
+      letter-spacing: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover :global(img),
+    .platform-links a {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('#singles .gallery');
+
+  if (gallery) {
+    const cards = [...gallery.querySelectorAll<HTMLElement>('.single')];
+    const panels = cards.map(card =>
+      card.querySelector<HTMLElement>('.single-panel')
+    );
+
+    function closeAll() {
+      for (const card of cards) {
+        card.querySelector<HTMLButtonElement>('.cover')
+          ?.setAttribute('aria-expanded', 'false');
+      }
+
+      for (const panel of panels) {
+        if (panel) {
+          panel.hidden = true;
+          panel.remove();
+        }
+      }
+    }
+
+    for (const [index, card] of cards.entries()) {
+      const cover = card.querySelector<HTMLButtonElement>('.cover');
+      const panel = panels[index];
+      const close = panel?.querySelector<HTMLButtonElement>('.close-panel');
+
+      cover?.addEventListener('click', () => {
+        const wasOpen = cover.getAttribute('aria-expanded') === 'true';
+        closeAll();
+
+        if (!wasOpen && panel) {
+          const columns = window.matchMedia('(max-width: 800px)').matches
+            ? 2 : 3;
+
+          const rowEnd = Math.min(
+            Math.floor(index / columns) * columns + columns - 1,
+            cards.length - 1
+          );
+
+          cards[rowEnd].after(panel);
+          panel.hidden = false;
+          cover.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      close?.addEventListener('click', () => {
+        closeAll();
+        cover?.focus();
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      closeAll();
+    });
+  }
+</script>

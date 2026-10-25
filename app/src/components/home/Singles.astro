@@ -80,6 +80,20 @@ const trackingNames = {
         <h3>{single.title}</h3>
 
         {'links' in single && (
+          <button
+            class="listen-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls={`single-links-${index}`}
+            aria-label={`Show streaming links for ${single.title}`}
+          >
+            <span aria-hidden="true">♫</span>
+            <span>LISTEN ON</span>
+            <span class="listen-chevron" aria-hidden="true">⌄</span>
+          </button>
+        )}
+
+        {'links' in single && (
         <div
           class="single-panel"
           id={`single-links-${index}`}
@@ -281,6 +295,43 @@ const trackingNames = {
     line-height: 1.6;
   }
 
+  .listen-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 10px;
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    color: rgba(255,255,255,.62);
+    font: inherit;
+    font-size: 9px;
+    letter-spacing: .16em;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+
+  .listen-trigger:hover,
+  .listen-trigger[aria-expanded="true"] {
+    color: #fff;
+  }
+
+  .listen-trigger:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  .listen-chevron {
+    color: #d71920;
+    font-size: 15px;
+    line-height: 1;
+    transition: transform .2s ease;
+  }
+
+  .listen-trigger[aria-expanded="true"] .listen-chevron {
+    transform: rotate(180deg);
+  }
+
   .single-panel {
     margin-top: 0;
     padding: 24px 28px;
@@ -394,6 +445,8 @@ const trackingNames = {
       for (const card of cards) {
         card.querySelector<HTMLButtonElement>('.cover')
           ?.setAttribute('aria-expanded', 'false');
+        card.querySelector<HTMLButtonElement>('.listen-trigger')
+          ?.setAttribute('aria-expanded', 'false');
       }
 
       for (const panel of panels) {
@@ -409,8 +462,12 @@ const trackingNames = {
       const panel = panels[index];
       const close = panel?.querySelector<HTMLButtonElement>('.close-panel');
 
-      cover?.addEventListener('click', () => {
-        const wasOpen = cover.getAttribute('aria-expanded') === 'true';
+      const listenTrigger =
+        card.querySelector<HTMLButtonElement>('.listen-trigger');
+
+      function toggleLinks() {
+        const wasOpen =
+          cover?.getAttribute('aria-expanded') === 'true';
         closeAll();
 
         if (!wasOpen && panel) {
@@ -424,9 +481,13 @@ const trackingNames = {
 
           cards[rowEnd].after(panel);
           panel.hidden = false;
-          cover.setAttribute('aria-expanded', 'true');
+          cover?.setAttribute('aria-expanded', 'true');
+          listenTrigger?.setAttribute('aria-expanded', 'true');
         }
-      });
+      }
+
+      cover?.addEventListener('click', toggleLinks);
+      listenTrigger?.addEventListener('click', toggleLinks);
 
       close?.addEventListener('click', () => {
         closeAll();

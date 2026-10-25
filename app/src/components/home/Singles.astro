@@ -2,17 +2,17 @@
 import { Image } from 'astro:assets';
 import { singles } from '../../data/singles';
 
-import lowFire from '../../assets/images/singles/LOW FIRE.png';
-import deadWeight from '../../assets/images/singles/DEAD WEIGHT MOVING.png';
-import hitWhere from '../../assets/images/singles/HIT WHERE IT HURTS.png';
-import keepUnder from '../../assets/images/singles/KEEP ME UNDER.png';
-import waitHit from '../../assets/images/singles/WAIT FOR THE HIT.png';
-import somewhere from '../../assets/images/singles/SOMEWHERE YOU STILL REMAIN.png';
+import { additionalSingles } from '../../data/additionalSingles';
 
-const artworks = [
-  lowFire, deadWeight, hitWhere,
-  keepUnder, waitHit, somewhere,
-];
+const allSingles = [...singles, ...additionalSingles];
+
+const artworkFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/singles/*.png',
+  { eager: true }
+);
+
+const getArtwork = (filename: string) =>
+  artworkFiles[`../../assets/images/singles/${filename}`]?.default;
 
 const platforms = [
   { key: 'spotify', label: 'SPOTIFY' },
@@ -39,19 +39,20 @@ const trackingNames = {
     <span>ONE WEEK LEFT</span>
   </div>
 
-  <div class="gallery">
-    {singles.map((single, index) => (
-      <div class="single" data-single={index}>
+  <div class="gallery" id="singles-gallery">
+    {allSingles.map((single, index) => (
+      <div class="single" data-single={index} hidden={index >= 6}>
         <div class="cover-wrap">
         <button
           class="cover"
           type="button"
+          disabled={!('links' in single)}
           aria-expanded="false"
           aria-controls={`single-links-${index}`}
           aria-label={`Listen to ${single.title}`}
         >
           <Image
-            src={artworks[index]}
+            src={getArtwork(single.artwork)!}
             alt={`Cover of ${single.title} by ONE WEEK LEFT`}
             widths={[320, 480, 640]}
             sizes="(max-width: 700px) 45vw, 350px"
@@ -64,14 +65,11 @@ const trackingNames = {
         <button
           class="audio-play"
           type="button"
-          data-preview={`/audio/previews/${[
-            'low-fire',
-            'dead-weight-moving',
-            'hit-where-it-hurts',
-            'keep-me-under',
-            'wait-for-the-hit',
-            'somewhere-you-still-remain'
-          ][index]}.mp3`}
+          data-preview={`/audio/previews/${'preview' in single
+            ? single.preview
+            : single.title.toLowerCase()
+                .replace(/'/g, '')
+                .replace(/ /g, '-') + '.mp3'}`}
           aria-label={`Play 30-second preview of ${single.title}`}
           aria-pressed="false"
         >
@@ -81,6 +79,7 @@ const trackingNames = {
 
         <h3>{single.title}</h3>
 
+        {'links' in single && (
         <div
           class="single-panel"
           id={`single-links-${index}`}
@@ -112,9 +111,20 @@ const trackingNames = {
             ))}
           </div>
         </div>
+        )}
       </div>
     ))}
   </div>
+
+  <button
+    class="singles-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="singles-gallery"
+  >
+    VIEW ALL SINGLES
+    <span aria-hidden="true">↓</span>
+  </button>
 </div>
 
 <style>
@@ -154,6 +164,44 @@ const trackingNames = {
   .single {
     min-width: 0;
   }
+
+  .single[hidden] {
+    display: none;
+  }
+
+  .singles-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 55px auto 0;
+    padding: 12px 4px;
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+    background: transparent;
+    color: rgba(255,255,255,.7);
+    font-size: 10px;
+    letter-spacing: .2em;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease;
+  }
+
+  .singles-toggle:hover {
+    color: #fff;
+    border-color: #d71920;
+  }
+
+  .singles-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+  }
+
+  .singles-toggle span {
+    color: #d71920;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
 
   .cover-wrap {
     position: relative;
@@ -445,4 +493,42 @@ const trackingNames = {
 
   previewAudio.addEventListener('ended', resetPreview);
   previewAudio.addEventListener('error', resetPreview);
+</script>
+
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '#singles .singles-toggle'
+  );
+  const galleryElement = document.querySelector<HTMLElement>(
+    '#singles-gallery'
+  );
+
+  toggle?.addEventListener('click', () => {
+    if (!galleryElement) return;
+
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    const nextExpanded = !expanded;
+
+    if (!nextExpanded) {
+      galleryElement.querySelectorAll<HTMLButtonElement>(
+        '.close-panel'
+      ).forEach(button => button.click());
+
+      galleryElement.querySelectorAll<HTMLButtonElement>(
+        '.audio-play[aria-pressed="true"]'
+      ).forEach(button => button.click());
+    }
+
+    galleryElement.querySelectorAll<HTMLElement>(
+      '.single[data-single]'
+    ).forEach(card => {
+      card.hidden = !nextExpanded && Number(card.dataset.single) >= 6;
+    });
+
+    toggle.setAttribute('aria-expanded', String(nextExpanded));
+    toggle.innerHTML = nextExpanded
+      ? 'SHOW LESS <span aria-hidden="true">↑</span>'
+      : 'VIEW ALL SINGLES <span aria-hidden="true">↓</span>';
+  });
 </script>

@@ -1,4 +1,4 @@
-import { christmas2026Links } from './christmas2026';
+import { christmas2026Links, christmas2026PurchaseLinks } from './christmas2026';
 import artwork from '../assets/images/singles/LET THE BELLS DEFY THE DARK.png';
 
 type ReleaseSpotlightConfig = {
@@ -15,6 +15,11 @@ type ReleaseSpotlightConfig = {
   status: 'released' | 'coming-soon';
   startDate: string | null;
   endDate: string | null;
+  purchaseLinks: {
+    itunes: string | null;
+    amazon: string | null;
+    qobuz: string | null;
+  };
   links: {
     spotify: string | null;
     appleMusic: string | null;
@@ -40,4 +45,5 @@ export const releaseSpotlight: ReleaseSpotlightConfig = {
   startDate: null,
   endDate: null,
   links: christmas2026Links,
+  purchaseLinks: christmas2026PurchaseLinks,
 };

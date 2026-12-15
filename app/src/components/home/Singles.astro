@@ -111,7 +111,7 @@ const trackingNames = {
           </div>
 
           <div class="platform-links">
-            {platforms.map((platform) => (
+            {platforms.filter((platform) => Boolean(single.links[platform.key])).map((platform) => (
               <a
                 href={single.links[platform.key]}
                 data-streaming-platform={trackingNames[platform.key]}

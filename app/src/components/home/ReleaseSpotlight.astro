@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import CompactPlatformLinks from '../CompactPlatformLinks.astro';
+import { releaseSpotlight as release } from '../../data/releaseSpotlight';
+
+const now = Date.now();
+
+const active =
+  release.enabled &&
+  (!release.startDate || now >= Date.parse(release.startDate)) &&
+  (!release.endDate || now < Date.parse(release.endDate));
+
+const platforms = [
+  { name: 'spotify', label: 'SPOTIFY', url: release.links.spotify },
+  { name: 'apple_music', label: 'APPLE MUSIC', url: release.links.appleMusic },
+  { name: 'amazon_music', label: 'AMAZON MUSIC', url: release.links.amazonMusic },
+  { name: 'youtube_music', label: 'YOUTUBE MUSIC', url: release.links.youtubeMusic },
+  { name: 'deezer', label: 'DEEZER', url: release.links.deezer },
+  { name: 'tidal', label: 'TIDAL', url: release.links.tidal },
+].filter((platform): platform is {
+  name: string;
+  label: string;
+  url: string;
+} => Boolean(platform.url));
+---
+
+{active && (
+  <section class="spotlight" id="release-spotlight" aria-labelledby="spotlight-title">
+    <div class="spotlight-inner">
+      <div class="release">
+        <p class="eyebrow">{release.heading}</p>
+
+        <Image
+          class="artwork"
+          src={release.artwork}
+          alt={`Cover of ${release.title} by ${release.artist}`}
+          widths={[320, 480, 640, 960]}
+          sizes="(max-width: 800px) 80vw, 320px"
+          format="webp"
+          quality={90}
+          loading="lazy"
+        />
+
+        <h2 id="spotlight-title">{release.title}</h2>
+        <p class="artist">{release.artist}</p>
+        <p class="genre">{release.genre}</p>
+        <p class="tagline">{release.tagline}</p>
+        <p class="description">{release.description}</p>
+
+        {release.status === 'released' ? (
+          <div class="listen">
+            <p class="status">OUT NOW</p>
+            {platforms.length > 0 && (
+              <CompactPlatformLinks links={platforms} linkType="single" />
+            )}
+          </div>
+        ) : (
+          <p class="status">COMING SOON</p>
+        )}
+      </div>
+
+      {release.video && (
+        <div class="clip">
+          <video
+            src={release.video}
+            poster={release.poster ?? undefined}
+            controls
+            playsinline
+            preload="none"
+            aria-label={`Official video of ${release.title}`}
+          ></video>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .spotlight {
+    background: #050505;
+    color: #fff;
+    padding: 100px 44px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+
+  .spotlight-inner {
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: clamp(40px, 8vw, 110px);
+    align-items: center;
+  }
+
+  .release {
+    min-width: 0;
+  }
+
+  .eyebrow, .status {
+    color: #d71920;
+    font-size: 10px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+  }
+
+  .artwork {
+    display: block;
+    width: min(280px, 100%);
+    height: auto;
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.15;
+    font-weight: 300;
+    letter-spacing: .07em;
+  }
+
+  .artist {
+    margin: 16px 0 0;
+    font-size: 11px;
+    letter-spacing: .28em;
+    color: rgba(255,255,255,.55);
+  }
+
+  .genre {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: rgba(255,255,255,.5);
+  }
+
+  .tagline {
+    margin: 28px 0 10px;
+    font-size: 17px;
+    font-weight: 400;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.65);
+    max-width: 440px;
+  }
+
+  .listen {
+    margin-top: 28px;
+    max-width: 440px;
+  }
+
+  .status {
+    margin: 24px 0 16px;
+  }
+
+  .clip video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    background: #000;
+  }
+
+  @media (max-width: 800px) {
+    .spotlight {
+      padding: 70px 24px;
+    }
+
+    .spotlight-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .clip {
+      width: min(340px, 100%);
+      margin: 0 auto;
+    }
+  }
+</style>

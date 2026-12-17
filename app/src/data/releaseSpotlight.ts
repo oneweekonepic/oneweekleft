@@ -3,6 +3,7 @@ import artwork from '../assets/images/singles/LET THE BELLS DEFY THE DARK.png';
 
 type ReleaseSpotlightConfig = {
   enabled: boolean;
+  anchor: string;
   heading: string;
   title: string;
   artist: string;
@@ -32,6 +33,7 @@ type ReleaseSpotlightConfig = {
 
 export const releaseSpotlight: ReleaseSpotlightConfig = {
   enabled: true,
+  anchor: 'christmas',
   heading: 'Christmas Special 2026',
   title: 'LET THE BELLS DEFY THE DARK',
   artist: 'ONE WEEK LEFT',

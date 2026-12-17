@@ -35,7 +35,7 @@ const purchasePlatforms = [
 
 {active && (
   <section class="spotlight" id="release-spotlight" aria-labelledby="spotlight-title">
-    <div class="spotlight-inner">
+    <div class="spotlight-inner" id={release.anchor}>
       <div class="release">
         <p class="eyebrow">{release.heading}</p>
 
@@ -237,5 +237,53 @@ const purchasePlatforms = [
 
   .purchase-platforms a:hover {
     color: #fff;
+  }
+
+  .spotlight-inner {
+    scroll-margin-top: 24px;
+  }
+
+  @media (max-width: 800px) {
+    .spotlight-inner:target .artwork {
+      width: min(100px, 100%);
+      margin-bottom: 16px;
+    }
+
+    .spotlight-inner:target .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .spotlight-inner:target h2 {
+      font-size: 26px;
+    }
+
+    .spotlight-inner:target .artist,
+    .spotlight-inner:target .genre {
+      margin-top: 8px;
+    }
+
+    .spotlight-inner:target .tagline {
+      margin-top: 12px;
+    }
+
+    .spotlight-inner:target .description {
+      margin: 8px 0;
+    }
+
+    .spotlight-inner:target .listen {
+      margin-top: 12px;
+    }
+
+    .spotlight-inner:target .status {
+      margin: 12px 0;
+    }
+
+    .spotlight-inner:target .platform-heading {
+      margin-bottom: 12px;
+    }
+
+    .spotlight-inner:target .purchase {
+      margin-top: 20px;
+    }
   }
 </style>

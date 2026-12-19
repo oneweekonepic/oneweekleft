@@ -2,9 +2,9 @@ export const christmas2026Links = {
     spotify: 'https://open.spotify.com/album/1VMidxLT8XUUEl4vGeNWys',
     appleMusic: 'https://music.apple.com/album/let-the-bells-defy-the-dark-single/6847327672',
     amazonMusic: 'https://music.amazon.com/albums/B0HW4N8M3B',
-    youtubeMusic: null,
-    deezer: null,
-    tidal: null,
+    youtubeMusic: 'https://youtu.be/JmJjZrTgaHQ',
+    deezer: 'https://link.deezer.com/s/35hnPvcJPLKocT5B7dJ7X',
+    tidal: 'https://tidal.com/track/587816070',
   };
 
 export const christmas2026PurchaseLinks = {

@@ -1,4 +1,5 @@
 ---
+import { isPlatformEnabled } from '../data/platformAvailability';
 interface PlatformLink {
   name: string;
   label: string;
@@ -19,8 +20,9 @@ const icons: Record<string, string> = {
   deezer: '<svg viewBox="0 0 24 24" aria-hidden="true">\n              <path d="M2 17h4v3H2v-3zm0-4h4v3H2v-3zm5 4h4v3H7v-3zm0-4h4v3H7v-3zm0-4h4v3H7V9zm5 8h4v3h-4v-3zm0-4h4v3h-4v-3zm0-4h4v3h-4V9zm5 8h5v3h-5v-3zm0-4h5v3h-5v-3z"/>\n            </svg>',
   tidal: '<svg viewBox="0 0 24 24" aria-hidden="true">\n              <path d="M6 3 9 6 6 9 3 6 6 3zm6 0 3 3-3 3-3-3 3-3zm6 0 3 3-3 3-3-3 3-3zM9 6l3 3-3 3-3-3 3-3zm6 0 3 3-3 3-3-3 3-3zm-3 3 3 3-3 3-3-3 3-3zm0 6 3 3-3 3-3-3 3-3z"/>\n            </svg>',
 };
-const primary = links.slice(0, 4);
-const secondary = links.slice(4);
+const enabledLinks = links.filter((platform) => isPlatformEnabled(platform.name));
+const primary = enabledLinks.slice(0, 4);
+const secondary = enabledLinks.slice(4);
 ---
 
 <div class="compact-platforms">

@@ -1,4 +1,5 @@
 ---
+import { isPlatformEnabled } from '../data/platformAvailability';
 import '../styles/global.css';
 import Hero from '../components/home/Hero.astro';
 import ReleaseSpotlight from '../components/home/ReleaseSpotlight.astro';
@@ -38,7 +39,7 @@ const structuredData = {
         featuredRelease.links.appleMusic,
         featuredRelease.links.youtube,
         featuredRelease.links.amazonMusic,
-        featuredRelease.links.tidal,
+        ...(isPlatformEnabled('tidal') ? [featuredRelease.links.tidal] : []),
         featuredRelease.links.deezer,
         'https://www.instagram.com/oneweekleft.music/',
       ],
@@ -56,7 +57,7 @@ const structuredData = {
         featuredRelease.albumLinks.appleMusic,
         featuredRelease.albumLinks.youtube,
         featuredRelease.albumLinks.amazonMusic,
-        featuredRelease.albumLinks.tidal,
+        ...(isPlatformEnabled('tidal') ? [featuredRelease.albumLinks.tidal] : []),
         featuredRelease.purchaseLinks.qobuz,
       ],
     },

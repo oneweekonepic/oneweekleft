@@ -1,4 +1,5 @@
 ---
+import { isPlatformEnabled } from '../data/platformAvailability';
 import { featuredRelease } from '../data/releases';
 ---
 
@@ -83,7 +84,8 @@ import { featuredRelease } from '../data/releases';
         <span class="platform-name">DEEZER</span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a
+      {isPlatformEnabled("tidal") && (
+<a
         href={featuredRelease.featuredSingle.links.tidal}
         data-streaming-platform="tidal"
         data-streaming-link-type="single"
@@ -97,6 +99,7 @@ import { featuredRelease } from '../data/releases';
         <span class="platform-name">TIDAL</span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
+)}
       <a
         href={featuredRelease.featuredSingle.links.qobuz}
         data-streaming-platform="qobuz"
